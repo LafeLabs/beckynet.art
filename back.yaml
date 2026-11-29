@@ -1,0 +1,41 @@
+width: 3.375
+height: 2.125
+units: inches
+medium: plastic credit card
+dpi: 300
+orientation: portrait
+objects:
+  -
+    type: text
+    text: www.beckynet.art[back]
+    font: Arial
+    font_weight: bold
+    textBaseline: alphabetic
+    textAlign: left
+    x: 1.0
+    y: 1.5
+    font_size: 0.15
+    color: black
+  -
+    type: text
+    text: self replicating media[back]
+    font: Arial
+    font_weight: bold
+    textBaseline: alphabetic
+    textAlign: left
+    x: 1.0
+    y: 1.8
+    font_size: 0.1
+    color: black
+  -
+    type: image
+    url: https://upload.wikimedia.org/wikipedia/commons/e/ed/Bell_System_hires_1969_logo_blue.svg
+    x: 0.25
+    y: 0.25
+    w: 0.75
+  -
+    type: image
+    url: https://upload.wikimedia.org/wikipedia/en/b/b7/Taco_Bell_2023.svg
+    x: 2.5
+    y: 0.25
+    w: 0.7
