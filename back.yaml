@@ -3,7 +3,8 @@ height: 2.125
 units: inches
 medium: plastic credit card
 dpi: 300
-orientation: portrait
+orientation: landscape
+backgroundColor: 'white'
 objects:
   -
     type: text

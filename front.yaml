@@ -4,6 +4,7 @@ units: inches
 medium: plastic credit card
 dpi: 300
 orientation: landscape
+backgroundColor: 'white'
 objects:
   -
     type: text

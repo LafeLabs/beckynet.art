@@ -152,31 +152,60 @@ async function renderCard(front,back) {
 
   const canvas = document.getElementById('cardCanvas');
   
-  canvas.width = toPx(config.width);   // 1013 px
-  canvas.height = toPx(config.height); // 638 px
+
+  if(config.orientation == "landscape"){
+      canvas.width = toPx(config.width);   // 1013 px
+      canvas.height = toPx(config.height); // 638 px
+  }
+  else{
+      canvas.width = toPx(config.height);   // 1013 px
+      canvas.height = toPx(config.width); // 638 px
+  }
 
   const canvas2 = document.getElementById('cardCanvas2');
+
+
+  if(config2.orientation == "landscape"){
+      canvas2.width = toPx(config2.width);   // 1013 px
+      canvas2.height = toPx(config2.height); // 638 px
+  }
+  else{
+      canvas2.width = toPx(config2.height);   // 1013 px
+      canvas2.height = toPx(config2.width); // 638 px
+  }
+
   
-  canvas2.width = toPx(config.width);   // 1013 px
-  canvas2.height = toPx(config.height); // 638 px
 
 
-  // Scale preview down on screen to 96 DPI
-  canvas.style.width = `${config.width * 96}px`;
-  canvas.style.height = `${config.height * 96}px`;
-  canvas2.style.width = `${config.width * 96}px`;
-  canvas2.style.height = `${config.height * 96}px`;
+
+  if(config.orientation == "landscape"){
+    // Scale preview down on screen to 96 DPI
+      canvas.style.width = `${config.width * 96}px`;
+      canvas.style.height = `${config.height * 96}px`;
+  }
+  else{
+    // Scale preview down on screen to 96 DPI
+      canvas.style.width = `${config.height * 96}px`;
+      canvas.style.height = `${config.width * 96}px`;
+  }
+  
+  if(config2.orientation == "landscape"){
+      canvas2.style.width = `${config2.width * 96}px`;
+      canvas2.style.height = `${config2.height * 96}px`;
+  }
+  else{
+      canvas2.style.width = `${config2.height * 96}px`;
+      canvas2.style.height = `${config2.width * 96}px`;
+  }
 
   const ctx = canvas.getContext('2d');
   const ctx2 = canvas2.getContext('2d');
 
-  // White card background
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = config.backgroundColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // White card background
-  ctx2.fillStyle = '#ffffff';
-  ctx2.fillRect(0, 0, canvas.width, canvas.height);
+  ctx2.fillStyle = config2.backgroundColor;
+  ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
 
   for (const obj of config.objects) {
     if (obj.type === 'text') {
