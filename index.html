@@ -5,7 +5,10 @@
   <title>300 DPI Card Renderer</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/5.5.0/js-yaml.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.js"></script>
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src = "geometron.js"></script>
   <script src="php.js"></script>
+  <link href="data:image/x-icon;base64,AAABAAEAEBAQAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAgAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAEACAABf+gAAX/oAAF/6AABf+gAAX/oAAF/6AABf+gAAX/oAAF/6AABf+gAAQAIAAH/+AAAAAAAA" rel="icon" type="image/x-icon">
   <style>
     body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
     canvas { border: 1px solid #999; background: #fff; display: block; margin: 16px 0; }
@@ -226,6 +229,37 @@ async function renderCard(front,back) {
 
       ctx.drawImage(img, toPx(obj.x), toPx(obj.y), wPx, hPx);
     }
+    else if (obj.type === 'qrcode') {
+
+        var newdiv = document.createElement("div");
+        qrcode = new QRCode(newdiv, {
+        	text: obj.url,
+        	width: toPx(obj.w),
+        	height: toPx(obj.w),
+        	colorDark : "#000000",
+        	colorLight : "#ffffff",
+        	correctLevel : QRCode.CorrectLevel.H
+        });    
+        qrcodecanvas = newdiv.querySelector("canvas");
+        ctx.drawImage(qrcodecanvas, toPx(obj.x), toPx(obj.y),toPx(obj.w),toPx(obj.w));
+
+    }
+    else if (obj.type === 'geometron') {
+        var newdiv = document.createElement("div");
+        var newcan = document.createElement("canvas");
+        newdiv.appendChild(newcan);
+        newgvm = new GVM(newcan,toPx(obj.w),toPx(obj.w));
+        newgvm.importbytecode(hypercube);
+        newgvm.style.line0  = obj.linewidth;
+        newgvm.style.color0 = obj.color;
+        newgvm.style.fill0 = obj.color;
+        newgvm.unit = 0.4*toPx(obj.w);
+        newgvm.x0 = 0.5*toPx(obj.w);
+        newgvm.y0 = 0.5*toPx(obj.w);
+        newgvm.drawGlyph(obj.glyph);
+        geometroncanvas = newdiv.querySelector("canvas");
+        ctx.drawImage(geometroncanvas, toPx(obj.x), toPx(obj.y),toPx(obj.w),toPx(obj.w));
+    }    
   }
 
   for (const obj of config2.objects) {
@@ -246,6 +280,37 @@ async function renderCard(front,back) {
       const hPx = obj.h ? toPx(obj.h) : Math.round(wPx * (img.naturalHeight / img.naturalWidth));
 
       ctx2.drawImage(img, toPx(obj.x), toPx(obj.y), wPx, hPx);
+    }
+    else if (obj.type === 'qrcode') {
+
+        var newdiv = document.createElement("div");
+        qrcode = new QRCode(newdiv, {
+        	text: obj.url,
+        	width: toPx(obj.w),
+        	height: toPx(obj.w),
+        	colorDark : "#000000",
+        	colorLight : "#ffffff",
+        	correctLevel : QRCode.CorrectLevel.H
+        });
+        qrcodecanvas = newdiv.querySelector("canvas");
+        ctx2.drawImage(qrcodecanvas, toPx(obj.x), toPx(obj.y),toPx(obj.w),toPx(obj.w));
+
+    }
+    else if (obj.type === 'geometron') {
+        var newdiv = document.createElement("div");
+        var newcan = document.createElement("canvas");
+        newdiv.appendChild(newcan);
+        newgvm = new GVM(newcan,toPx(obj.w),toPx(obj.w));
+        newgvm.importbytecode(hypercube);
+        newgvm.style.line0  = obj.linewidth;
+        newgvm.style.color0 = obj.color;
+        newgvm.style.fill0 = obj.color;
+        newgvm.unit = 0.4*toPx(obj.w);
+        newgvm.x0 = 0.5*toPx(obj.w);
+        newgvm.y0 = 0.5*toPx(obj.w);
+        newgvm.drawGlyph(obj.glyph);
+        geometroncanvas = newdiv.querySelector("canvas");
+        ctx2.drawImage(geometroncanvas, toPx(obj.x), toPx(obj.y),toPx(obj.w),toPx(obj.w));
     }
   }
 

@@ -13,6 +13,8 @@
         "readme.html",
         "README.md",
         "php.js",
+        "geometron.js",
+        "tarot.js",
         "create-branch.php",
         "delete-branch.php",
         "delete-file.php",
